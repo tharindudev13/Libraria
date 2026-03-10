@@ -1,7 +1,7 @@
 import { Mail, Lock, LogIn, VerifiedIcon } from 'lucide-react';
 import logo from '../assets/logo-ve-rm.png'; // Path to your horizontal logo
 import { useNavigate } from 'react-router';
-import { useDispatch } from 'react-redux';
+import { useDispatch} from 'react-redux';
 import { login } from '../features/UserSlice';
 import {  useState } from 'react';
 import { Alert } from '../components/Alert';
@@ -16,6 +16,8 @@ const Login = () => {
 
   const authString = btoa(`${email}:${password}`)
   localStorage.setItem('auth', authString)
+
+  
 
     const validateLogin = async (email, password) => {
         try {
@@ -34,6 +36,8 @@ const Login = () => {
             return false;
         }
     };
+
+
 
 
     
