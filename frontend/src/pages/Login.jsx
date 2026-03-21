@@ -19,10 +19,19 @@ const Login = () => {
 
     const validateLogin = async (email, password) => {
         try {
-            const response = await fetch(`http://localhost:8090/api/v1/users/loginreq?id=${email}&pwd=${password}`);
-            const result = await response.json();
-            if(result === true){
+            const response = await fetch('http://localhost:8090/api/v1/users/login',{
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({email,password})
+            });
+           
+            
+            if(response.ok){
               // Update Redux state
+              const token = await response.text()
+              localStorage.setItem('jwt_token',token)
               dispatch(login(email));
               navigate('/');
             }else{

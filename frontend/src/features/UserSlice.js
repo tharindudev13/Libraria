@@ -1,8 +1,15 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 
+const token = localStorage.getItem('jwt_token')
+
 export const fetchUser = createAsyncThunk('user/fetchuser', async (email) =>{
-    const response = await axios.get(`http://localhost:8090/api/v1/users/getuser/${email}`)
+    const response = await axios.get(`http://localhost:8090/api/v1/users/getuser/${email}`,{
+        headers:{
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+        }
+    })
     return response.data
 })
 
