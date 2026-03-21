@@ -6,7 +6,7 @@ const Book = ({ book }) => {
   const isAvailable = book.available_copies > 0;
   const user = useSelector((state) => {return state.user})
 
-  const token = localStorage.getItem('auth')
+  const token = localStorage.getItem('jwt_token')
 
   const handleReserve = async () => {
     if(!user.isLoggedin){
@@ -18,7 +18,7 @@ const Book = ({ book }) => {
         {
           method: 'POST',
           headers: {
-                "Authorization": `Basic ${token}`,
+                "Authorization": `Bearer ${token}`,
                 'Content-Type': 'application/json'
               }
         }
