@@ -15,14 +15,19 @@ export const fetchUser = createAsyncThunk('user/fetchuser', async (email) =>{
 
 const UserSlice = createSlice({
     name: 'user',
-    initialState : {user: {}, loading: false, error: null, isLoggedin: false,loggedEmail: null},
+    initialState : {user: {}, loading: false, error: null, isLoggedin: false,loggedEmail: null, jwtToken: null},
     reducers: {
         login: (state,action) =>{
             state.isLoggedin = true
-            state.loggedEmail = action.payload
+            state.loggedEmail = action.payload.email
+            state.jwtToken = action.payload.token
+            console.log(state.loggedEmail,state.jwtToken)
         },
         logout: (state) =>{
             state.isLoggedin = false
+            state.loggedEmail = null
+            state.jwtToken = null
+            state.user = {}
         }
     },
     extraReducers: (builder) => {

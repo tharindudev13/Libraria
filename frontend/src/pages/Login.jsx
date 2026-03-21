@@ -32,7 +32,7 @@ const Login = () => {
               // Update Redux state
               const token = await response.text()
               localStorage.setItem('jwt_token',token)
-              dispatch(login(email));
+              dispatch(login({email: email,token: token}));
               navigate('/');
             }else{
               setError("Invalid Credentials. Please Try Again.")
