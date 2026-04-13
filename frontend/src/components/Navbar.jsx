@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Menu, X, BookOpen, User, LayoutDashboard,Blocks, Home, LogIn } from 'lucide-react';
+import  { useEffect, useState } from 'react';
+import { Menu, X,  User, LayoutDashboard, Home,  } from 'lucide-react';
 import logo from '../assets/logo-ve-rm.png'
 import { NavLink, useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
@@ -21,7 +21,7 @@ const Navbar = () => {
   const navLinks = [
     { name: 'Home', href: '/', icon: <Home size={18} /> },
     { name: 'Profile', href: link, icon: <User size={18} /> },
-    { name: 'Admin', href: '/admin', icon: <LayoutDashboard size={18} /> },
+    { name: 'Admin', href: '/admin/login', icon: <LayoutDashboard size={18} /> },
   ];
 
   return (

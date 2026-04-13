@@ -6,6 +6,8 @@ import Admin from "./pages/Admin";
 import Login from "./pages/Login";
 import { useSelector } from "react-redux";
 import Categories from "./pages/Categories";
+import AdminLogin from "./pages/AdminLogin";
+import AdminLayout from "./layouts/AdminLayout";
 
 function App(){
 
@@ -22,15 +24,21 @@ function App(){
   
   const router = createBrowserRouter(
     createRoutesFromElements(
-      <Route path='/' element={<RootLayout />}>
-        <Route index element = {<Home />} />
-        <Route path="profile" element={<Profile />} />
-        <Route path="admin" element={<Admin />} />
-        <Route path="login" element={<Login/>} />
-        {Object.keys(categories).map((category) =>(
-          <Route path={`category/${category}`} element={<Categories category={category}/>} />
-        ))}
-      </Route>
+      <>
+        <Route path='/' element={<RootLayout />}>
+          <Route index element = {<Home />} />
+          <Route path="profile" element={<Profile />} />
+          <Route path="login" element={<Login/>} />
+          {Object.keys(categories).map((category) =>(
+            <Route path={`category/${category}`} element={<Categories category={category}/>} />
+          ))}
+        </Route>
+
+        <Route path="admin" element={<AdminLayout />}>
+          <Route index element={<Admin />} />
+          <Route path="login" element={<AdminLogin />} />
+        </Route>
+      </>
     )
   )
 
