@@ -1,7 +1,7 @@
 import { Mail, Lock, LogIn, VerifiedIcon } from 'lucide-react';
 import logo from '../assets/logo-ve-rm.png'; // Path to your horizontal logo
 import { useNavigate } from 'react-router';
-import { useDispatch} from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { login } from '../features/UserSlice';
 import {  useState } from 'react';
 import { Alert } from '../components/Alert';
@@ -17,15 +17,21 @@ const Login = () => {
   const authString = btoa(`${email}:${password}`)
   localStorage.setItem('auth', authString)
 
-  
-
     const validateLogin = async (email, password) => {
         try {
-            const response = await fetch(`http://localhost:8090/api/v1/users/loginreq?id=${email}&pwd=${password}`);
-            const result = await response.json();
-            if(result === true){
-              // Update Redux state
-              dispatch(login(email));
+            const response = await fetch('http://localhost:8090/api/v1/users/login',{
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({email,password})
+            });
+           
+            
+            if(response.ok){
+              const token = await response.text()
+              localStorage.setItem('jwt_token',token)
+              dispatch(login({email: email,token: token}));
               navigate('/');
             }else{
               setError("Invalid Credentials. Please Try Again.")
@@ -36,8 +42,6 @@ const Login = () => {
             return false;
         }
     };
-
-
 
 
     

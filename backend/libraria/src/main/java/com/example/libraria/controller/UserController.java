@@ -7,11 +7,14 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.libraria.dto.UserDto;
+import com.example.libraria.model.Auth;
+import com.example.libraria.model.User;
 import com.example.libraria.service.UserService;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 
 
 
@@ -28,10 +31,6 @@ public class UserController {
         return userService.getUser(email);
     }
 
-    @GetMapping("loggedin")
-    public UserDto getLoggedInUser(){
-        return userService.getLoggedInUser();
-    }
     
     @PostMapping("/test")
     public String testEndpoint() {
@@ -43,5 +42,14 @@ public class UserController {
         return userService.validateLogin(id, pwd);
     }
     
+    @PostMapping("/register")
+    public User register(@RequestBody User user){
+        return userService.register(user);
+    }
+
+    @PostMapping("/login")
+    public String login(@RequestBody Auth auth) {
+        return userService.verify(auth);
+    }
 
 }

@@ -12,11 +12,7 @@ const Profile = () => {
   
   const dispatch = useDispatch()
 
-  const token = localStorage.getItem('auth')
-
-  
-  
-  
+  const token = localStorage.getItem('jwt_token')
 
   useEffect(() => {
         const fetchLendingHistory = async () => {
@@ -24,10 +20,15 @@ const Profile = () => {
             const response = await fetch(`http://localhost:8090/api/v1/lends/getlends/${user.email}`,{
               method: 'GET',
               headers: {
-                "Authorization": `Basic ${token}`,
+                "Authorization": `Bearer ${token}`,
                 'Content-Type': 'application/json'
               }
             });
+            if(response.status === 401){
+              window.alert("Session expired. Please login again.")
+              window.location.href = '/login'
+              return
+            }
             const data = await response.json();
             setLends(data);
             dispatch(getLends(data))
@@ -36,7 +37,10 @@ const Profile = () => {
             console.error("Error fetching lending history:", error);
         }
       }
-      fetchLendingHistory();
+
+      setTimeout(() => {fetchLendingHistory();}, 500) 
+
+      // fetchLendingHistory();
     
     }, []);  
 
@@ -78,7 +82,7 @@ const Profile = () => {
       const response = await fetch(`http://localhost:8090/api/v1/lends/renew/${lend.lend_id}`,{
         method: 'PUT',
         headers: {
-                "Authorization": `Basic ${token}`,
+                "Authorization": `Bearer ${token}`,
                 'Content-Type': 'application/json'
               }
       })
