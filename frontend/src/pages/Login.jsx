@@ -29,7 +29,6 @@ const Login = () => {
            
             
             if(response.ok){
-              // Update Redux state
               const token = await response.text()
               localStorage.setItem('jwt_token',token)
               dispatch(login({email: email,token: token}));

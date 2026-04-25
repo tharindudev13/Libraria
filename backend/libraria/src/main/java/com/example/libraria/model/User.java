@@ -18,7 +18,6 @@ public class User {
     private String lName;
     private String Address;
     private Integer phone;
-    private Boolean isLoggedin;
     private String role;
 
 }

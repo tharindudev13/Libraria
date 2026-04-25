@@ -1,20 +1,14 @@
 import { Outlet } from "react-router"
 import Navbar from "../components/navbar"
-import Login from "../pages/Login"
-// import { useSelector } from "react-redux"
-import { useEffect } from "react"
+
 
 function RootLayout(){
 
-    // const {isLoggedin } = useSelector((state) => state.user) 
-    useEffect(()=>{
-        
-    })
     return(
         <>
        
             <Navbar />
-            <div className="container">
+            <div className="w-full min-h-screen bg-[#0F172A]">
                 <Outlet />
             </div>
         

@@ -50,6 +50,22 @@ public class JWTService {
             .compact();
     }
 
+    public String generateToken(String username, String role){
+
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("role", role);
+
+        return Jwts.builder()
+            .claims()
+            .add(claims)
+            .subject(username)
+            .issuedAt(new Date(System.currentTimeMillis()))
+            .expiration(new Date(System.currentTimeMillis() + 3600000))
+            .and()
+            .signWith(getKey())
+            .compact();
+    }
+
     private SecretKey getKey(){
         byte[] keyBytes = Decoders.BASE64.decode(secretKey);
         return Keys.hmacShaKeyFor(keyBytes);
