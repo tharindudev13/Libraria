@@ -8,7 +8,7 @@ function RootLayout(){
         <>
        
             <Navbar />
-            <div className="container">
+            <div className="w-full min-h-screen bg-[#0F172A]">
                 <Outlet />
             </div>
         

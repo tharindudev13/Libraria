@@ -8,6 +8,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -70,11 +72,41 @@ public class UserService {
         Authentication authentication = 
             authManager.authenticate(new UsernamePasswordAuthenticationToken(auth.getEmail(),auth.getPassword()));
         
-        if (authentication.isAuthenticated()) {
-            return jwtService.generateToken(auth.getEmail());
+        if (!authentication.isAuthenticated()) {
+            return "Fail";
         }
 
-        return "Fail";
+        User user = userRepo.findById(auth.getEmail())
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid credentials"));
+
+        String role = user.getRole();
+        boolean isAdmin = role != null && ("ADMIN".equalsIgnoreCase(role) || "ROLE_ADMIN".equalsIgnoreCase(role));
+        if (isAdmin) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Use admin login endpoint");
+        }
+
+        return jwtService.generateToken(auth.getEmail());
    }
+
+   public String verifyAdmin(Auth auth) {
+        Authentication authentication =
+            authManager.authenticate(new UsernamePasswordAuthenticationToken(auth.getEmail(), auth.getPassword()));
+
+        if (!authentication.isAuthenticated()) {
+            return "Fail";
+        }
+
+        User user = userRepo.findById(auth.getEmail())
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid credentials"));
+
+        String role = user.getRole();
+        boolean isAdmin = role != null && ("ADMIN".equalsIgnoreCase(role) || "ROLE_ADMIN".equalsIgnoreCase(role));
+        if (!isAdmin) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Admin access required");
+        }
+
+        return jwtService.generateToken(auth.getEmail());
+   }
+   
 
 }

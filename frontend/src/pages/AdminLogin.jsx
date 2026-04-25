@@ -1,12 +1,44 @@
 import { ShieldCheck, Mail, Lock, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
+import { Alert } from "../components/Alert";
 
 function AdminLogin() {
 
     const [email,setEmail] = useState('')
     const [password,setPassword] = useState('')
     const navigate = useNavigate()
+  const [error,setError] = useState('')
+
+
+	const validateLogin = async(email,password) => {
+		try{
+			const response = await fetch('http://localhost:8090/api/v1/admin/login',{
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify({email,password})
+			})
+
+			if(response.status == 200){
+				const token = await response.text()
+				localStorage.setItem('admin_token',token)
+				navigate('/admin')
+			}
+			else if(response.status == 403){
+				setError("Admin Access Required...")
+				setTimeout(() => setError(''),5000)
+			}else{
+				setError("Invalid Credentials. Please Try Again.")
+              	setTimeout(() => setError(''), 5000)
+			}
+
+		}catch(error){
+			console.error("Error validating login:", error);
+            return false;
+		}
+	}
 
 	return (
 		<div className="relative min-h-[85vh] overflow-hidden bg-linear-to-b from-[#f7fbff] via-[#f2f8ff] to-[#ecf5ff] px-4 py-10 md:py-16">
@@ -48,6 +80,7 @@ function AdminLogin() {
 							</div>
 
 							<form className="space-y-5" noValidate>
+								<Alert message={error} />
 								<div>
 									<label className="mb-2 block text-sm font-medium text-[#294e73]">Admin Email</label>
 									<div className="relative">
@@ -88,7 +121,7 @@ function AdminLogin() {
 
 								<button
 									type="button"
-                                    onClick={() => navigate('/admin')}
+                                    onClick={() => validateLogin(email,password)}
 									className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2f7ac2] py-3 text-sm font-semibold text-white transition hover:bg-[#2668a7] active:scale-[0.99]"
 								>
 									Enter Admin Panel

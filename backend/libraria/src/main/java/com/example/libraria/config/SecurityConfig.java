@@ -42,12 +42,14 @@ public class SecurityConfig {
                 .requestMatchers("/api/v1/users/loginreq").permitAll()
                 .requestMatchers("/api/v1/users/login").permitAll()
                 .requestMatchers("/api/v1/users/register").permitAll()
+                .requestMatchers("/api/v1/admin/login").permitAll()
                 .requestMatchers("/api/v1/users/getuser/{email}").authenticated()
                 .requestMatchers("/api/v1/books/getallbooks").permitAll()
                 .requestMatchers("/api/v1/books/search").permitAll()
-                .requestMatchers("/api/v1/lends/getlends/{email}").hasRole("USER")
-                .requestMatchers("/api/v1/lends/newLends").hasRole("USER")
+                .requestMatchers("/api/v1/lends/getlends/{email}").authenticated()
+                .requestMatchers("/api/v1/lends/newLends").authenticated()
                 .requestMatchers("/api/v1/lends/renew/{lendId}").hasRole("USER")
+                .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
             .formLogin(Customizer.withDefaults())  //For the browser
             .httpBasic(Customizer.withDefaults())  //For the postman

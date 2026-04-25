@@ -26,7 +26,12 @@ public class UserPrincipal implements UserDetails{
 
 	@Override
 	public java.util.Collection<? extends org.springframework.security.core.GrantedAuthority> getAuthorities() {
-		return Collections.singleton(new SimpleGrantedAuthority(user.getRole()));
+		String role = user.getRole();
+		// Ensure role has ROLE_ prefix for Spring Security
+		if (role != null && !role.startsWith("ROLE_")) {
+			role = "ROLE_" + role;
+		}
+		return Collections.singleton(new SimpleGrantedAuthority(role));
 	}
 
 	@Override
